@@ -306,18 +306,12 @@ html.anim .slide.in .inner > * { opacity: 1; transform: none; filter: none; }
 .hashtag { font-family: var(--body); font-weight: 600; letter-spacing: .04em; font-size: 1.05rem; color: #b8862b; padding: .25rem .9rem; border: 1px solid rgba(184,134,43,.45); border-radius: 999px; }
 .hashtag-note { margin: 0; font-size: .85rem; font-style: italic; color: #7a6450; }
 
-/* Side palettes: groom = warm terracotta & peach pastels with gold, bride = rani pink & gold */
-body.side-groom { --maroon: #8a3b12; }
-body.side-bride { --maroon: #a3174f; }
-body.side-groom .rsvp { --bg: radial-gradient(120% 90% at 50% 0%, #fffaf5 0%, #fdecdf 60%, #f8dcc7 100%); }
-body.side-groom .cover, body.side-groom .count { --maroon: #6e0f1d; }
-body.side-groom .invite, body.side-groom .venues { --bg: #fffaf5; }
-body.side-groom .closing { --bg: radial-gradient(120% 90% at 50% 100%, #f8dcc7 0%, #fdecdf 45%, #fffaf5 100%); }
-body.side-bride .cover, body.side-bride .rsvp { --bg: radial-gradient(120% 90% at 50% 0%, #fff8fa 0%, #fbe6ed 60%, #f5d0dd 100%); }
-body.side-bride .invite, body.side-bride .venues { --bg: #fff7f9; }
-body.side-bride .closing { --bg: radial-gradient(120% 90% at 50% 100%, #f5d0dd 0%, #fbe6ed 45%, #fff8fa 100%); }
-body.side-bride .count { --bg: linear-gradient(160deg, #3d0820 0%, #8e1446 55%, #b3245e 100%); }
-body.side-bride .arch.couple { box-shadow: 0 0 0 6px #fff8fa, 0 0 0 7px #d9bb7a, 0 24px 50px -18px rgba(163,23,79,.4); }
+/* Palette (same on both sides): warm terracotta & peach pastels with gold; cover and save-the-date in maroon */
+body.side-groom, body.side-bride { --maroon: #8a3b12; }
+body.side-groom .rsvp, body.side-bride .rsvp { --bg: radial-gradient(120% 90% at 50% 0%, #fffaf5 0%, #fdecdf 60%, #f8dcc7 100%); }
+body.side-groom .cover, body.side-groom .count, body.side-bride .cover, body.side-bride .count { --maroon: #6e0f1d; }
+body.side-groom .invite, body.side-groom .venues, body.side-bride .invite, body.side-bride .venues { --bg: #fffaf5; }
+body.side-groom .closing, body.side-bride .closing { --bg: radial-gradient(120% 90% at 50% 100%, #f8dcc7 0%, #fdecdf 45%, #fffaf5 100%); }
 
 /* Realistic diyas: clay bowl with oil and spout, layered flame, warm glow and floor light */
 .diyas { position: relative; gap: .5rem; }
@@ -434,7 +428,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
 <path d="M110 25 C98 24 94 16 96 10 M110 25 C122 24 126 16 124 10" stroke-width="1.1"/></g>
 <g fill="currentColor"><circle cx="4" cy="14" r="1.8"/><circle cx="216" cy="14" r="1.8"/><circle cx="110" cy="14" r="1.6"/></g></svg>
     <p class="lede" data-side="groom"><b>Smt. Kusum Gupta &amp; Shri Vinod Gupta</b> request the pleasure of your company at the wedding of their son.</p>
-    <p class="lede" data-side="bride"><b>Smt. Usha Chaudhary &amp; Shri B.S. Chaudhary</b> request the pleasure of your company at the wedding of their daughter.</p>
+    <p class="lede" data-side="bride"><b>Smt. Usha &amp; Shri B.S. Chaudhary</b> request the pleasure of your company at the wedding of their daughter.</p>
     <a class="scroll-cue" href="#invitation" style="text-decoration:none">Open the invitation<span></span></a>
   </div>
 </section>
@@ -449,14 +443,14 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     <div class="families">
       <div class="fam groom">
         <span class="who">The Groom</span>
-        <span class="nm">Ravi Gupta</span>
+        <span class="nm">Ravi<span data-side="groom"> Gupta</span></span>
         <span class="rel">son of<br><b>Smt. Kusum Gupta</b> &amp; <b>Shri Vinod Gupta</b></span>
       </div>
       <div class="fam-amp" aria-hidden="true">&amp;</div>
       <div class="fam bride">
         <span class="who">The Bride</span>
-        <span class="nm">Priyanshi Chaudhary</span>
-        <span class="rel">daughter of<br><b>Smt. Usha Chaudhary</b> &amp; <b>Shri B.S. Chaudhary</b></span>
+        <span class="nm">Priyanshi<span data-side="groom"> Chaudhary</span></span>
+        <span class="rel">daughter of<br><b>Smt. Usha<span data-side="groom"> Chaudhary</span></b> &amp; <b>Shri B.S. Chaudhary</b></span>
       </div>
     </div>
     <svg class="divider" viewBox="0 0 220 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round">
@@ -508,7 +502,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
   <div class="frame"></div>
   <div class="inner">
     <div class="deva">हल्दी</div>
-    <div class="eyebrow">Ceremony one</div>
+    <div class="eyebrow" data-side="groom">Ceremony one</div>
     <h2>Haldi</h2>
     <p class="lede">A morning of turmeric, laughter and blessings as we prepare the couple for the big day.</p>
     <div class="event-row">
@@ -516,7 +510,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
       <dl class="facts">
         <div class="fact"><dt>Date</dt><dd><strong>Tuesday, 23 February 2027</strong></dd></div>
         <div class="fact"><dt>Time</dt><dd>10:00 am to 2:30 pm</dd></div>
-        <div class="fact"><dt>Venue</dt><dd>Gulmohar Grand Farms &amp; Banquet<br><small>Vasundhara, Ghaziabad</small></dd></div>
+        <div class="fact"><dt>Venue</dt><dd>Gulmohar Grand Farms &amp; Banquet<br><small><span data-side="bride">Sector 6, </span>Vasundhara, Ghaziabad</small></dd></div>
         <div class="fact"><dt>Dress</dt><dd>
           <div class="side" data-side="groom"><span>Shades of blue</span>
             <div class="swatches"><i style="background:#cfe3f5"></i><i style="background:#7fb0e0"></i><i style="background:#2f6fb5"></i><i style="background:#1d3f7a"></i><i style="background:#8cc9a0"></i></div></div>
@@ -527,7 +521,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
         <a class="btn solid" href="https://share.google/DhckDq7Jnr9I8tWUf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open Google link</a>
         <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270223T043000Z/20270223T090000Z&location=Gulmohar%20Grand%20Farms%20%26%20Banquet%2C%20Vasundhara%2C%20Ghaziabad&details=Haldi%20ceremony.%20Dress%20code%3A%20shades%20of%20blue.%20Map%3A%20https%3A%2F%2Fshare.google%2FDhckDq7Jnr9I8tWUf" data-side="groom" target="_blank" rel="noopener">Add to calendar</a>
-        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270223T043000Z/20270223T090000Z&location=Gulmohar%20Grand%20Farms%20%26%20Banquet%2C%20Vasundhara%2C%20Ghaziabad&details=Haldi%20ceremony.%20Dress%20code%3A%20shades%20of%20yellow.%20Map%3A%20https%3A%2F%2Fshare.google%2FDhckDq7Jnr9I8tWUf" data-side="bride" target="_blank" rel="noopener">Add to calendar</a>
+        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270223T043000Z/20270223T090000Z&location=Gulmohar%20Grand%20Farms%20%26%20Banquet%2C%20Sector%206%2C%20Vasundhara%2C%20Ghaziabad&details=Haldi%20ceremony.%20Dress%20code%3A%20shades%20of%20yellow.%20Map%3A%20https%3A%2F%2Fshare.google%2FDhckDq7Jnr9I8tWUf" data-side="bride" target="_blank" rel="noopener">Add to calendar</a>
       </div>
     </div>
     </div>
@@ -540,7 +534,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
   <div class="frame"></div>
   <div class="inner">
     <div class="deva" style="color:#f8c291">संगीत एवं सगाई</div>
-    <div class="eyebrow">Ceremony two</div>
+    <div class="eyebrow" data-side="groom">Ceremony two</div>
     <h2>Sangeet &amp; Engagement</h2>
     <div class="ring">An evening of rings, music &amp; dance</div>
     <p class="lede">Join us as the couple exchange rings, followed by a night of songs and dancing with both families.</p>
@@ -549,12 +543,13 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
       <dl class="facts">
         <div class="fact"><dt>Date</dt><dd><strong>Tuesday, 23 February 2027</strong></dd></div>
         <div class="fact"><dt>Time</dt><dd>Event starts at 6:30 pm</dd></div>
-        <div class="fact"><dt>Venue</dt><dd>Gulmohar Grand Farms &amp; Banquet<br><small>Vasundhara, Ghaziabad</small></dd></div>
+        <div class="fact"><dt>Venue</dt><dd>Gulmohar Grand Farms &amp; Banquet<br><small><span data-side="bride">Sector 6, </span>Vasundhara, Ghaziabad</small></dd></div>
       </dl>
       <div class="actions">
         <a class="btn solid" href="https://share.google/DhckDq7Jnr9I8tWUf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open Google link</a>
-        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sangeet%20%26%20Engagement%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270223T130000Z/20270223T180000Z&location=Gulmohar%20Grand%20Farms%20%26%20Banquet%2C%20Vasundhara%2C%20Ghaziabad&details=Sangeet%20and%20Engagement.%20Starts%206%3A30%20pm.%20Map%3A%20https%3A%2F%2Fshare.google%2FDhckDq7Jnr9I8tWUf" target="_blank" rel="noopener">Add to calendar</a>
+        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sangeet%20%26%20Engagement%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270223T130000Z/20270223T180000Z&location=Gulmohar%20Grand%20Farms%20%26%20Banquet%2C%20Vasundhara%2C%20Ghaziabad&details=Sangeet%20and%20Engagement.%20Starts%206%3A30%20pm.%20Map%3A%20https%3A%2F%2Fshare.google%2FDhckDq7Jnr9I8tWUf" data-side="groom" target="_blank" rel="noopener">Add to calendar</a>
+        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sangeet%20%26%20Engagement%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270223T130000Z/20270223T180000Z&location=Gulmohar%20Grand%20Farms%20%26%20Banquet%2C%20Sector%206%2C%20Vasundhara%2C%20Ghaziabad&details=Sangeet%20and%20Engagement.%20Starts%206%3A30%20pm.%20Map%3A%20https%3A%2F%2Fshare.google%2FDhckDq7Jnr9I8tWUf" data-side="bride" target="_blank" rel="noopener">Add to calendar</a>
       </div>
     </div>
     </div>
@@ -577,12 +572,12 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
         <div class="fact" data-side="bride"><dt>Time</dt><dd>7:30 pm onwards</dd></div>
         <div class="fact" data-side="groom"><dt>Baraat</dt><dd>Departs at 8:00 pm</dd></div>
         <div class="fact" data-side="groom"><dt>Arrival</dt><dd>Baraat reaches the venue at 9:00 pm</dd></div>
-        <div class="fact"><dt>Venue</dt><dd>Jalsa Hall, Sanssara Banquets<br><small>Vasundhara, Ghaziabad</small></dd></div>
+        <div class="fact"><dt>Venue</dt><dd><span data-side="groom">Jalsa Hall, Sanssara Banquets</span><span data-side="bride">Sanssara Banquets, Jalsa Hall</span><br><small><span data-side="bride">Sector 16, </span>Vasundhara, Ghaziabad</small></dd></div>
       </dl>
       <div class="actions">
         <a class="btn solid" href="https://share.google/WQj4FvOjVqKgDsG56" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open Google link</a>
-        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270224T140000Z/20270224T190000Z&location=Jalsa%20Hall%2C%20Sanssara%20Banquets%2C%20Vasundhara%2C%20Ghaziabad&details=Wedding%20of%20Ravi%20Gupta%20and%20Priyanshi%20Chaudhary.%20Map%3A%20https%3A%2F%2Fshare.google%2FWQj4FvOjVqKgDsG56" data-side="bride" target="_blank" rel="noopener">Add to calendar</a>
+        <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270224T140000Z/20270224T190000Z&location=Sanssara%20Banquets%2C%20Jalsa%20Hall%2C%20Sector%2016%2C%20Vasundhara%2C%20Ghaziabad&details=Wedding%20of%20Ravi%20Gupta%20and%20Priyanshi%20Chaudhary.%20Map%3A%20https%3A%2F%2Fshare.google%2FWQj4FvOjVqKgDsG56" data-side="bride" target="_blank" rel="noopener">Add to calendar</a>
         <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20%E2%80%93%20Ravi%20%26%20Priyanshi&dates=20270224T143000Z/20270224T190000Z&location=Jalsa%20Hall%2C%20Sanssara%20Banquets%2C%20Vasundhara%2C%20Ghaziabad&details=Wedding%20of%20Ravi%20Gupta%20and%20Priyanshi%20Chaudhary.%20Map%3A%20https%3A%2F%2Fshare.google%2FWQj4FvOjVqKgDsG56%20Baraat%20departs%208%3A00%20pm%2C%20reaches%20the%20venue%209%3A00%20pm." data-side="groom" target="_blank" rel="noopener">Add to calendar</a>
       </div>
     </div>
@@ -600,7 +595,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
       <div class="venue" data-only="all">
         <span class="when">23 February 2027</span>
         <span class="vn">Gulmohar Grand Farms &amp; Banquet</span>
-        <span class="addr">Vasundhara, Ghaziabad</span>
+        <span class="addr"><span data-side="bride">Sector 6, </span>Vasundhara, Ghaziabad</span>
         <p class="what">Haldi (10:00 am – 2:30 pm)<br>Sangeet &amp; Engagement (from 6:30 pm)</p>
         <a class="btn" href="https://share.google/DhckDq7Jnr9I8tWUf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open Google link</a>
@@ -609,7 +604,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
         <span class="when">24 February 2027</span>
         <span class="vn">Sanssara Banquets</span>
         <span class="addr">Jalsa Hall</span>
-        <span class="addr">Vasundhara, Ghaziabad</span>
+        <span class="addr"><span data-side="bride">Sector 16, </span>Vasundhara, Ghaziabad</span>
         <p class="what" data-side="bride">Wedding (7:30 pm onwards)</p>
         <p class="what" data-side="groom">Baraat reaches at 9:00 pm</p>
         <a class="btn" href="https://share.google/WQj4FvOjVqKgDsG56" target="_blank" rel="noopener">
@@ -658,10 +653,10 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
 <g fill="currentColor"><circle cx="4" cy="14" r="1.8"/><circle cx="216" cy="14" r="1.8"/><circle cx="110" cy="14" r="1.6"/></g></svg>
     <div class="sign">
       <span style="order:-2">With love and warm regards,</span>
-      <span class="hostline groom"><b>Smt. Kusum Gupta &amp; Shri Vinod Gupta</b></span>
-      <span class="hostline bride"><b>Smt. Usha Chaudhary &amp; Shri B.S. Chaudhary</b></span>
+      <span class="hostline groom" data-side="groom"><b>Smt. Kusum Gupta &amp; Shri Vinod Gupta</b></span>
+      <span class="hostline bride"><b>Smt. Usha<span data-side="groom"> Chaudhary</span> &amp; Shri B.S. Chaudhary</b></span>
       <span class="hostline fams" data-side="groom">and the Gupta &amp; Chaudhary families</span>
-      <span class="hostline fams" data-side="bride">and the Chaudhary &amp; Gupta families</span>
+      <span class="hostline fams" data-side="bride">and the Chaudhary family</span>
     </div>
     <p class="hashtag-note">Share your photos with <b>#pyaarkaPR</b></p>
     <div class="copy-row">
