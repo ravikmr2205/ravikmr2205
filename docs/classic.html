@@ -549,7 +549,8 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     <h2>Sangeet &amp; Engagement</h2>
     <div class="ring" data-family="hide">An evening of rings, music &amp; dance</div>
     <p class="lede" data-family="hide">Join us as the couple exchange rings, followed by a night of songs and dancing with both families.</p>
-    <p class="lede" data-family="only">Join us for the Nyuter, an evening with both families.</p>
+    <div class="ring" data-family="only">An evening of music &amp; dance</div>
+    <p class="lede" data-family="only">Join us for the Nyuter and Sangeet, an evening of songs and dancing with both families.</p>
     <div class="event-row">
       <div class="event-card">
       <dl class="facts">
@@ -738,9 +739,9 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
   document.querySelectorAll("[data-family]").forEach(function (n) { n.hidden = (n.dataset.family === "only") !== FAMILY; });
   if (FAMILY) {   // "Sangeet" is called "Nyuter" on this link
     var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), tn;
-    // No ring ceremony on this link: "Sangeet & Engagement" becomes just "Nyuter"
-    while ((tn = tw.nextNode())) if (tn.nodeValue.indexOf("Sangeet") > -1) tn.nodeValue = tn.nodeValue.replace(/Sangeet\s*&\s*Engagement/g, "Nyuter").replace(/Sangeet/g, "Nyuter");
-    document.querySelectorAll('a[href*="Sangeet"]').forEach(function (a) { a.href = a.href.replace(/Sangeet(%20|\+)*(%26|and)(%20|\+)*Engagement/g, "Nyuter").replace(/Sangeet/g, "Nyuter"); });
+    // No ring ceremony on this link: "Sangeet & Engagement" becomes "Nyuter & Sangeet"
+    while ((tn = tw.nextNode())) if (tn.nodeValue.indexOf("Engagement") > -1) tn.nodeValue = tn.nodeValue.replace(/Sangeet\s*&\s*Engagement/g, "Nyuter & Sangeet");
+    document.querySelectorAll('a[href*="Engagement"]').forEach(function (a) { a.href = a.href.replace(/Sangeet(%20|\+)*%26(%20|\+)*Engagement/g, "Nyuter%20%26%20Sangeet").replace(/Sangeet(%20|\+)*and(%20|\+)*Engagement/g, "Nyuter%20and%20Sangeet"); });
   }
   document.body.classList.add("mode-" + MODE, "side-" + SIDE);
   document.querySelectorAll("[data-only]").forEach(function (n) { n.hidden = n.dataset.only !== MODE; });
@@ -930,7 +931,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     { t: Date.parse("2027-02-25T03:00:00+05:30"), label: "The wedding celebrations are under way!" }
   ] : [
     { t: Date.parse("2027-02-23T10:00:00+05:30"), label: "Counting down to the Haldi, Tuesday 23 February 2027, 10:00 am IST." },
-    { t: Date.parse("2027-02-23T18:30:00+05:30"), label: "The Haldi is under way. Next: " + (FAMILY ? "Nyuter" : "Sangeet & Engagement") + " at 6:30 pm." },
+    { t: Date.parse("2027-02-23T18:30:00+05:30"), label: "The Haldi is under way. Next: " + (FAMILY ? "Nyuter & Sangeet" : "Sangeet & Engagement") + " at 6:30 pm." },
     { t: Date.parse(wedT), label: "Next: " + wedL + "." },
     { t: Date.parse("2027-02-25T03:00:00+05:30"), label: "The wedding celebrations are under way!" }
   ];
