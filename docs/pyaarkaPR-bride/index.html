@@ -779,7 +779,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
 
   // Scratch card for the dates
   var card = document.getElementById("scratch"), cv = document.getElementById("scratch-canvas"), ctx = cv.getContext("2d");
-  var after = document.getElementById("after-reveal"), revealed = false, started = false, drawing = false, last = null, moves = 0, dpr = 1;
+  var after = document.getElementById("after-reveal"), dist = 0, revealed = false, started = false, drawing = false, last = null, moves = 0, dpr = 1;
   function paintFoil() {
     var r = card.getBoundingClientRect(); if (!r.width) return;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -809,7 +809,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
   }
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr }; }
   cv.addEventListener("pointerdown", function (e) {
-    drawing = true; started = true; last = pt(e);
+    drawing = true; started = true; last = pt(e); dist = 0;
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
     ctx.globalCompositeOperation = "destination-out"; ctx.beginPath(); ctx.arc(last.x, last.y, 20 * dpr, 0, Math.PI * 2); ctx.fill();
   });
@@ -817,10 +817,11 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     if (!drawing) return;
     var p = pt(e);
     ctx.globalCompositeOperation = "destination-out"; ctx.lineWidth = 40 * dpr; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
-    if (++moves % 12 === 0 && cleared() > .45) reveal();
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    dist += Math.hypot(p.x - last.x, p.y - last.y); last = p;
+    if (dist > cv.width * .35) reveal();   // one stroke across the card is enough
   });
-  ["pointerup", "pointercancel"].forEach(function (t) { cv.addEventListener(t, function () { drawing = false; if (cleared() > .45) reveal(); }); });
+  ["pointerup", "pointercancel"].forEach(function (t) { cv.addEventListener(t, function () { if (drawing && started) reveal(); drawing = false; }); });
   document.getElementById("scratch-skip").addEventListener("click", reveal);
   paintFoil();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!started) paintFoil(); });
