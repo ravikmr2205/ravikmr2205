@@ -370,9 +370,8 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     <div class="diyas" aria-hidden="true">
       <span class="diya"><span class="flame" style="--i:0"></span></span><span class="diya"><span class="flame" style="--i:1"></span></span><span class="diya"><span class="flame" style="--i:2"></span></span><span class="diya"><span class="flame" style="--i:3"></span></span><span class="diya"><span class="flame" style="--i:4"></span></span><span class="diya"><span class="flame" style="--i:5"></span></span><span class="diya"><span class="flame" style="--i:6"></span></span>
     </div>
-    <p class="gate-hint" id="gate-hint">Tap to light the diyas</p>
-    <button type="button" class="gate-btn" id="gate-btn">Light the diyas</button>
-    <button type="button" class="gate-skip" id="gate-skip">Skip intro</button>
+    <p class="gate-hint" id="gate-hint">Tap anywhere to enter</p>
+    <button type="button" class="gate-btn" id="gate-btn">Enter</button>
   </div>
 </div>
 
@@ -420,7 +419,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
 <path d="M110 3 C100 10 100 20 110 25 C120 20 120 10 110 3Z" stroke-width="1.2"/>
 <path d="M110 25 C98 24 94 16 96 10 M110 25 C122 24 126 16 124 10" stroke-width="1.1"/></g>
 <g fill="currentColor"><circle cx="4" cy="14" r="1.8"/><circle cx="216" cy="14" r="1.8"/><circle cx="110" cy="14" r="1.6"/></g></svg>
-    <p class="lede" data-side="groom"><b>Smt. Kusum Gupta &amp; Shri Vinod Gupta</b> request the pleasure of your company at the wedding of their son.</p>
+    <p class="lede" data-side="groom"><b>Smt. Kusum &amp; Shri Vinod Gupta</b> request the pleasure of your company at the wedding of their son.</p>
     <p class="lede" data-side="bride"><b>Smt. Usha &amp; Shri B.S. Chaudhary</b> request the pleasure of your company at the wedding of their daughter.</p>
     <a class="scroll-cue" href="#invitation" style="text-decoration:none">Open the invitation<span></span></a>
   </div>
@@ -437,13 +436,13 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
       <div class="fam groom">
         <span class="who">The Groom</span>
         <span class="nm">Ravi<span data-side="groom"> Gupta</span></span>
-        <span class="rel">son of<br><b>Smt. Kusum Gupta</b> &amp; <b>Shri Vinod Gupta</b></span>
+        <span class="rel">son of<br><b>Smt. Kusum &amp; Shri Vinod Gupta</b></span>
       </div>
       <div class="fam-amp" aria-hidden="true">&amp;</div>
       <div class="fam bride">
         <span class="who">The Bride</span>
         <span class="nm">Priyanshi<span data-side="groom"> Chaudhary</span></span>
-        <span class="rel">daughter of<br><b>Smt. Usha<span data-side="groom"> Chaudhary</span></b> &amp; <b>Shri B.S. Chaudhary</b></span>
+        <span class="rel">daughter of<br><b>Smt. Usha &amp; Shri B.S. Chaudhary</b></span>
       </div>
     </div>
     <svg class="divider" viewBox="0 0 220 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round">
@@ -616,6 +615,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     <div class="venue-grid">
       <div class="venue">
         <span class="when">Please call</span>
+        <div class="person"><span class="vn">Vinod Gupta</span><a class="phone" href="tel:+919873421684">+91 98734 21684</a></div>
         <div class="person"><span class="vn">Peeyush Gupta</span><a class="phone" href="tel:+917827216757">+91 78272 16757</a></div>
         <div class="person"><span class="vn">Ravi Gupta</span><a class="phone" href="tel:+919953421924">+91 99534 21924</a></div>
       </div>
@@ -646,8 +646,8 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
 <g fill="currentColor"><circle cx="4" cy="14" r="1.8"/><circle cx="216" cy="14" r="1.8"/><circle cx="110" cy="14" r="1.6"/></g></svg>
     <div class="sign">
       <span style="order:-2">With love and warm regards,</span>
-      <span class="hostline groom" data-side="groom"><b>Smt. Kusum Gupta &amp; Shri Vinod Gupta</b></span>
-      <span class="hostline bride"><b>Smt. Usha<span data-side="groom"> Chaudhary</span> &amp; Shri B.S. Chaudhary</b></span>
+      <span class="hostline groom" data-side="groom"><b>Smt. Kusum &amp; Shri Vinod Gupta</b></span>
+      <span class="hostline bride"><b>Smt. Usha &amp; Shri B.S. Chaudhary</b></span>
       <span class="hostline fams" data-side="groom">and the Gupta &amp; Chaudhary families</span>
       <span class="hostline fams" data-side="bride">and the Chaudhary family</span>
     </div>
@@ -754,19 +754,20 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
       setTimeout(function () { gate.hidden = true; }, 900);
     }, delay);
   }
+  // One tap anywhere: the diyas light, the song starts, then the doors open
+  var entered = false;
   function stepGate() {
-    if (!gate.classList.contains("lit")) {
-      gate.classList.add("lit");
-      gateHint.textContent = "The diyas are lit. Step inside.";
-      gateBtn.textContent = "Enter";
-    } else if (!gate.classList.contains("open")) {
+    if (entered) return; entered = true;
+    playMusic();
+    gate.classList.add("lit");
+    gateHint.textContent = "Welcome";
+    gateBtn.hidden = true;
+    setTimeout(function () {
       gate.classList.add("open");
-      playMusic();
       closeGate(reduceMotion ? 0 : 1700);
-    }
+    }, reduceMotion ? 0 : 1300);
   }
-  gate.addEventListener("click", function (e) { if (e.target.id !== "gate-skip") stepGate(); });
-  document.getElementById("gate-skip").addEventListener("click", function () { closeGate(0); playMusic(); });
+  gate.addEventListener("click", stepGate);
   gateBtn.focus({ preventScroll: true });
 
   // Scratch card for the dates
@@ -833,7 +834,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     if (on) {
       audio.volume = 0; var p = audio.play();
       if (p && p.catch) p.catch(function () { setMusic(false); });
-      var v = 0, fade = setInterval(function () { v = Math.min(.6, v + .05); audio.volume = v; if (v >= .6) clearInterval(fade); }, 120);
+      var v = 0, fade = setInterval(function () { v = Math.min(.35, v + .03); audio.volume = v; if (v >= .35) clearInterval(fade); }, 120);
     } else { audio.pause(); }
   }
   function playMusic() { if (MUSIC.src && !musicOn && !playMusic.done) { playMusic.done = true; setMusic(true); } }
