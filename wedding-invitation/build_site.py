@@ -25,6 +25,7 @@ LINKS = {
     PFX + "groom-shaadi":  ("groom", "shadi", "Ravi & Priyanshi Shubh Vivah"),
     PFX + "bride":         ("bride", "all",   "Priyanshi & Ravi Shubh Vivah"),
     PFX + "bride-shaadi":  ("bride", "shadi", "Priyanshi & Ravi Shubh Vivah"),
+    PFX + "bride-family":  ("bride", "all",   "Priyanshi & Ravi Shubh Vivah", True),
 }
 
 
@@ -45,14 +46,15 @@ else:
         (out / name).write_text(wrap((src / name).read_text(encoding="utf-8")), encoding="utf-8")
 
 classic = (src / "classic.html").read_text(encoding="utf-8")
-for folder, (side, mode, title) in LINKS.items():
+for folder, (side, mode, title, *rest) in LINKS.items():
+    family = bool(rest and rest[0])
     names = "Priyanshi & Ravi" if side == "bride" else "Ravi & Priyanshi"
     dates = "Wednesday, 24 February 2027" if mode == "shadi" else "23 & 24 February 2027"
     head = (f'<base href="../">\n'
-            f'<script>window.INVITE = {{ side: "{side}", mode: "{mode}" }};</script>\n'
-            f'<meta property="og:title" content="{names} · #pyaarkaPR">\n'
+            f'<script>window.INVITE = {{ side: "{side}", mode: "{mode}", family: {"true" if family else "false"} }};</script>\n'
+            f'<meta property="og:title" content="{names}{"" if family else " · #pyaarkaPR"}">\n'
             f'<meta property="og:description" content="You are invited · {dates} · Vasundhara, Ghaziabad">\n'
-            f'<meta property="og:image" content="{SITE}images/couple-waist.jpg">\n'
+            f'<meta property="og:image" content="{SITE}images/{"ganesh-gold.png" if family else "couple-waist.jpg"}">\n'
             f'<meta property="og:url" content="{SITE}{folder}/">\n'
             f'<meta property="og:type" content="website">\n')
     page = classic.replace("<title>Ravi & Priyanshi Shubh Vivah</title>", f"<title>{title}</title>", 1)
