@@ -9,6 +9,33 @@ To build the pyaarkapr.github.io site:  python3 wedding-invitation/build_site.py
 import pathlib, shutil, sys
 
 src = pathlib.Path(__file__).parent
+
+# Bride family site on its own address: python3 wedding-invitation/build_site.py family <github name> <path to checkout>
+if len(sys.argv) > 1 and sys.argv[1] == "family":
+    name, out = sys.argv[2], pathlib.Path(sys.argv[3])
+    site = f"https://{name}.github.io/"
+    out.mkdir(exist_ok=True)
+    page = (src / "classic.html").read_text(encoding="utf-8")
+    head = ('<script>window.INVITE = { side: "bride", mode: "all", family: true };</script>\n'
+            '<meta property="og:title" content="Priyanshi & Ravi">\n'
+            '<meta property="og:description" content="You are invited · 23 & 24 February 2027 · Vasundhara, Ghaziabad">\n'
+            f'<meta property="og:image" content="{site}images/ganesh-gold.png">\n'
+            f'<meta property="og:url" content="{site}">\n<meta property="og:type" content="website">\n')
+    page = page.replace("<title>Ravi & Priyanshi Shubh Vivah</title>", "<title>Priyanshi & Ravi Shubh Vivah</title>", 1)
+    cut = page.index("<style>")
+    html = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            '<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n'
+            + head + page[:cut] + '</head>\n<body>\n' + page[cut:] + "\n</body>\n</html>\n")
+    (out / "index.html").write_text(html, encoding="utf-8")
+    (out / "images").mkdir(exist_ok=True)
+    for f in ("ganesh-gold.png", "couple-waist.jpg"):
+        shutil.copy(src / "images" / f, out / "images" / f)
+    shutil.copytree(src / "music", out / "music", dirs_exist_ok=True)
+    (out / ".nojekyll").write_text("")
+    print("Built", out, "for", site)
+    sys.exit(0)
+
 PYAARKAPR = len(sys.argv) > 1 and sys.argv[1] == "pyaarkapr"
 if PYAARKAPR:
     SITE = "https://pyaarkapr.github.io/"
