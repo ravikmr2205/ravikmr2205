@@ -739,9 +739,9 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
   document.querySelectorAll("[data-family]").forEach(function (n) { n.hidden = (n.dataset.family === "only") !== FAMILY; });
   if (FAMILY) {   // "Sangeet" is called "Nyuter" on this link
     var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), tn;
-    // No ring ceremony on this link: "Sangeet & Engagement" becomes "Nyuter & Sangeet"
-    while ((tn = tw.nextNode())) if (tn.nodeValue.indexOf("Engagement") > -1) tn.nodeValue = tn.nodeValue.replace(/Sangeet\s*&\s*Engagement/g, "Nyuter & Sangeet");
-    document.querySelectorAll('a[href*="Engagement"]').forEach(function (a) { a.href = a.href.replace(/Sangeet(%20|\+)*%26(%20|\+)*Engagement/g, "Nyuter%20%26%20Sangeet").replace(/Sangeet(%20|\+)*and(%20|\+)*Engagement/g, "Nyuter%20and%20Sangeet"); });
+    // No ring ceremony on this link: "Sangeet & Engagement" becomes "Nyuter and Sangeet"
+    while ((tn = tw.nextNode())) if (tn.nodeValue.indexOf("Engagement") > -1) tn.nodeValue = tn.nodeValue.replace(/Sangeet\s*&\s*Engagement/g, "Nyuter and Sangeet");
+    document.querySelectorAll('a[href*="Engagement"]').forEach(function (a) { a.href = a.href.replace(/Sangeet(%20|\+)*%26(%20|\+)*Engagement/g, "Nyuter%20and%20Sangeet").replace(/Sangeet(%20|\+)*and(%20|\+)*Engagement/g, "Nyuter%20and%20Sangeet"); });
   }
   document.body.classList.add("mode-" + MODE, "side-" + SIDE);
   document.querySelectorAll("[data-only]").forEach(function (n) { n.hidden = n.dataset.only !== MODE; });
@@ -931,7 +931,7 @@ body.side-bride .fam.bride { order: 1; } body.side-bride .fam.groom { order: 3; 
     { t: Date.parse("2027-02-25T03:00:00+05:30"), label: "The wedding celebrations are under way!" }
   ] : [
     { t: Date.parse("2027-02-23T10:00:00+05:30"), label: "Counting down to the Haldi, Tuesday 23 February 2027, 10:00 am IST." },
-    { t: Date.parse("2027-02-23T18:30:00+05:30"), label: "The Haldi is under way. Next: " + (FAMILY ? "Nyuter & Sangeet" : "Sangeet & Engagement") + " at 6:30 pm." },
+    { t: Date.parse("2027-02-23T18:30:00+05:30"), label: "The Haldi is under way. Next: " + (FAMILY ? "Nyuter and Sangeet" : "Sangeet & Engagement") + " at 6:30 pm." },
     { t: Date.parse(wedT), label: "Next: " + wedL + "." },
     { t: Date.parse("2027-02-25T03:00:00+05:30"), label: "The wedding celebrations are under way!" }
   ];
